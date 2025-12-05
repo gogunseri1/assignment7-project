@@ -29,6 +29,9 @@ RUN mkdir -p /structure/sync-work && \
 RUN dnf install -y httpd && \
     dnf clean all
 
+# Fix AH00558 warning
+RUN echo "ServerName localhost" >> /etc/httpd/conf/httpd.conf
+
 # Create the /var/www/html/index.html file with the required content
 RUN echo "Containers are easy!" > /var/www/html/index.html
 
